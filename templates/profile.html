@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        html, body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ава{
+            border-radius: 100%;
+            border-color: black;
+            border-width: 60%;
+            background-color: rgb(92, 10, 10);
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .манки{
+            border-radius: 100%;
+            border-width: 60%;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .выбор button{
+            width: 121px;
+        }
+        .Друзья{
+            background-color: white;
+        }
+        .Сохранённые{
+            background-color: white;
+        }
+        .выбор{
+            margin-top: 5%;
+        }
+        .Посты{
+            background-color: black;
+            color: white;
+        }
+
+        .посты{
+            display: flex;
+            flex-direction: column;
+            width: 400px;
+            height: 700px;
+            
+            justify-content: center;
+            
+        }
+        .пост{
+            margin-top: 5px;
+            display: flex;
+            /* flex-direction: column; */
+            justify-content: center;
+            flex-direction: column;
+            margin-bottom: 25px;
+            border-radius: 1%;
+            background-color: rgb(171, 169, 169);
+            align-items: flex-start;
+        }
+        .изображение{
+            /* width: 300px;
+            height: 500px; */
+            width: 80%;
+            align-self: center;
+            justify-content: center;
+        }
+        .удалить_контейнер {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 5px; 
+        }
+        .удалить_контейнер a {
+            width: 80%; 
+            /* width: 320px;
+            height: 515px; */
+            display: flex;
+            justify-content: center;
+        }
+        .удалить{
+            /* width: 300px;
+            height: 500px; */
+            width: 80%;
+            display: flex;
+            align-self: center;
+            justify-content: center;
+            background-color: red;
+        }
+        .инфо p{
+            color: rgb(136, 135, 135);
+        }
+        .Создатьпост button{
+            margin-top: 5%;
+            background-color: white;
+            width: 400px;
+            height: 31px;
+        }
+    </style>
+    <div class="профиль">
+        <div class="назад">
+                <a href="{{url_for('all_posts')}}"><p>←Назад</p></a>
+            </div>
+        <form action="/profile/update_avatar/" enctype="multipart/form-data" method="POST">
+            <input type="file" class="смена_аватара" name="смена_аватара" onchange="this.form.submit()">
+            {%if user[8]%}
+            <img src="/static/avatar/{{user[8]}}" alt="" class="ава">
+            {%else%}
+            <img src="/static/avatar/prikolnaya-avatarka-dlya-patsanov.jpg" alt="" class="манки">
+            {%endif%}
+        </form>
+        <form action="/profile/add_bio/" method="POST">
+            <div class="информация_о_себе">
+                {%if bio_user%}
+                <textarea name="bio" id="" placeholder="Вы не указали информацию о себе" class="bio">{{bio_user}}</textarea>
+                {%else%}
+                <textarea name="bio" id="" placeholder="Вы не указали информацию о себе" class="bio"></textarea>
+                {%endif%}
+                <button class="сохранить">Сохранить</button>
+            </div>
+        </form>
+        <div class="выбор">
+            <button class="Посты" id="Посты">Посты</button>
+            <button class="Друзья" id="Друзья">Друзья</button>
+            <button class="Сохранённые" id="Сохранённые">Сохранённые</button>
+        </div>
+        <div class="Создатьпост">
+            <a href="{{url_for('add_post')}}"><button>Создать пост</button></a>
+        </div>
+        {%for i in posts%}
+        <div class="посты">
+            <div class="пост">
+                <div class="дата публикации">{{i[1]}}</div>
+                <div class="заголовок">{{i[2]}}</div>
+                <div class="контент">{{i[3]}}</div>
+                <!-- <div class="автор">{{i[4]}}</div> -->
+                <img src="/static/pictures/{{i[5]}}" alt="static/pictures/{{i[5]}}" class="изображение">
+                {% if i[6] %}
+                <div class="genre">
+                    <a href="/genres/{{i[6]}}">{{i[6]}}</a>
+                </div>
+                {% endif %}
+                <div class="удалить_контейнер">
+                    <a href="/del_post/{{i[0]}}"><button class="удалить">Удалить</button></a>
+                </div>
+            </div>
+        </div>
+        {%endfor%}
+    </div>
+
+    <script src="\static\profile.js"></script>
+
+    <a href="{{url_for('profile')}}"></a>
+</body>
+</html>

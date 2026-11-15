@@ -1,0 +1,220 @@
+<!-- главная
+регистрация
+вход
+профиль
+создать пост -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        *{margin: 0; padding: 0}
+        .верхушка{
+            display: flex;
+            justify-content: space-around;
+        }
+        /* .ава{
+            border-radius: 100%;
+            border-color: black;
+        }
+        .манки{
+            width: 38px;
+            height: 38px;
+        } */
+        /* .входрегистрация{
+            background-color: blue;
+            color: white;
+        } */
+         .main-link {
+            color: black;            /* Цвет текста (можете изменить на любой) */
+            text-decoration: none;   /* Убираем подчеркивание */
+            font-size: 20px;         /* Размер шрифта */
+            cursor: pointer;         /* Курсор меняется на указатель при наведении */
+        }
+
+        .основа{
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .посты{
+            display: flex;
+            flex-direction: column;
+            width: 400px;
+            /* height: 700px; */
+            
+            justify-content: center;
+            
+        }
+        .пост{
+            margin-top: 5px;
+            display: flex;
+            /* flex-direction: column; */
+            justify-content: center;
+            flex-direction: column;
+            margin-bottom: 25px;
+            border-radius: 1%;
+            background-color: rgb(171, 169, 169);
+            align-items: flex-start;
+        }
+        .изображение{
+            /* width: 300px;
+            height: 500px; */
+            display: flex;
+            width: 80%;
+            align-self: center;
+            justify-content: center;
+        }
+
+
+        .все_посты_контейнер,.посты_подписки{
+            display: flex;
+            justify-content: center;
+            /* position:absolute;
+            top:0;
+            left: 0; */
+        }
+        .чьи_посты {
+            display: flex;
+            justify-content: center; 
+            /* gap: 15px;                */
+            margin-top: 20px;        
+        }       
+        .удалить_контейнер {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 5px; 
+        }
+        .удалить_контейнер a {
+            width: 80%; 
+            /* width: 320px;
+            height: 515px; */
+            display: flex;
+            justify-content: center;
+        }
+        .удалить{
+            /* width: 300px;
+            height: 500px; */
+            width: 80%;
+            display: flex;
+            align-self: center;
+            justify-content: center;
+            background-color: red;
+        }
+        .инфо{
+            display: flex;
+            justify-content: start;
+            /* align-items: ; */
+            margin-top: 2%;
+            margin-left: 2%;
+        }
+        .инфо p{
+            color: rgb(136, 135, 135);
+        }
+        .к1{
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5%;
+        }
+    </style>
+
+    <div class="верхушка" id="верхушка">
+        {%if username1%}
+        <a href="{{ url_for('all_posts') }}" class="main-link">{{username1}}</a>
+        {%else%}
+        <a href="{{ url_for('all_posts') }}" class="main-link">Главная</a>
+        {%endif%}
+        <form action="/search" method="GET">
+            <input type="text" placeholder="Поиск..." name="search">
+            <button type="submit">Найти</button>
+        </form>
+        <!-- <div class="ава">
+            <img src="prikolnaya-avatarka-dlya-patsanov.jpg" alt="" class="манки">
+        </div> -->
+        <div class="входрегистрация">
+            {%if username1%}
+            <a href="{{url_for('profile')}}"><button class="к1">Профиль</button></a>
+            <a href="{{url_for('logout')}}"><button class="выход">Выйти</button></a>
+            {%else%}
+            <a href='{{url_for("login")}}'><button class="к1" id="входрегистрация">Вход</button></a>
+            <a href="{{url_for('registration')}}"><button class="к1" id="входрегистрация">Регистрация</button></a>
+            {%endif%}
+        </div>
+    </div>
+
+    <div class="чьи_посты">
+        <button class="все_посты" id="все_посты">Все посты</button>
+        <button class="только_подписки" id="только_подписки">Посты подписок</button>
+    </div>
+
+    </div>
+    <div class="все_посты_контейнер" id="все_посты_контейнер">
+        <div class="основа" id="основа">
+            {%for i in posts%}
+            <div class="посты">
+                <div class="пост">
+                    <div class="дата публикации">{{i[1]}}</div>
+                    <div class="заголовок">{{i[2]}}</div>
+                    <div class="контент">{{i[3]}}</div>
+                    <div class="автор">
+                        <a href="/search_users/{{i[4]}}">{{i[4]}}</a>
+                    </div>
+                    <img src="/static/pictures/{{i[5]}}" alt="" class="изображение">
+                    {% if i[6] %}
+                    <div class="genre">
+                        <a href="/genres/{{i[6]}}">{{i[6]}}</a>
+                    </div>
+                    {% endif %}
+                    {%if username1 == i[4]%}
+                    <div class="удалить_контейнер">
+                        <a href="/del_post/{{i[0]}}"><button class="удалить">Удалить</button></a>
+                    </div>
+                    {%endif%}
+                </div>
+            </div>
+            {%endfor%}
+        </div>
+    </div>
+
+
+    <div class="посты_подписки" id="посты_подписки">
+        <div class="основа" id="основа">
+            {%for i in subscribe_posts%}
+            <div class="посты">
+                <div class="пост">
+                    <div class="дата публикации">{{i[1]}}</div>
+                    <div class="заголовок">{{i[2]}}</div>
+                    <div class="контент">{{i[3]}}</div>
+                    <div class="автор">
+                        <a href="/search_users/{{i[4]}}">{{i[4]}}</a>
+                    </div>
+                    <img src="/static/pictures/{{i[5]}}" alt="" class="изображение">
+                    {% if i[6] %}
+                    <div class="genre">
+                        <a href="/genres/{{i[6]}}">{{i[6]}}</a>
+                    </div>
+                    {% endif %}
+                    {%if username1 == i[4]%}
+                    <div class="удалить_контейнер">
+                        <a href="/del_post/{{i[0]}}"><button class="удалить">Удалить</button></a>
+                    </div>
+                    {%endif%}
+                </div>
+            </div>
+            {%endfor%}
+        </div>
+    </div>
+    
+
+    <script src="static/all_posts.js"></script>
+</body>
+</html>

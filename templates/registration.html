@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        * {margin: 0; padding: 0;}
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center; /* Центрирует желтый квадрат по горизонтали */
+            align-items: center;       
+        }
+        .Фамилия{
+            display:flex;
+            flex-direction: column;
+        }
+        .Имя{
+            display: flex;
+            flex-direction: column;
+        }
+        .Имяифамилия{
+            display: flex;
+            justify-content: space-between;
+        }
+        .Регистрация{
+            color: blue;
+            display: flex;
+            justify-content: center;
+        }
+        .email {
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+        }
+        .password{
+            display: flex;
+            justify-content: space-around;
+            flex-direction: column;
+            margin-top: 10px;
+        }
+        .aprovepassword{
+            display: flex;
+            justify-content: space-around;
+            flex-direction: column;
+        }
+        .date{
+            display: flex;
+            justify-content: space-around;
+            flex-direction: column;
+        }
+        .registration{
+            display: flex;
+            justify-content: space-around;
+            height: 30px;
+        }
+        .question{
+            display: flex;
+            justify-content: center;
+        }
+        .button{
+            background-color: blue;
+            color: white;
+        }
+    </style>
+    <form method="POST">
+        <div class="основа">
+            <div class="назад">
+                <a href="{{url_for('all_posts')}}"><p>←Назад</p></a>
+            </div>
+            <h1 class="Регистрация">Регистрация</h1>
+            <br>
+            <div class="Имяифамилия">
+                <div class="Имя">
+                    <label for="1">Имя</label>
+                    <input type="text" id="1" placeholder="Иван" name="name">
+                </div>
+
+                <div class="Фамилия">
+                    <label for="2">Фамилия</label>
+                    <input type="text" id="2" placeholder="Петров" name="second_name">
+                </div>
+            </div>
+
+            <div class="email">
+                <label for="3">Email</label>
+                <input type="email" id="3" placeholder="example@gmail.com" name="email">
+                <p>Мы не передаём email третьим лицам</p>
+                
+            </div>
+
+            <div class="password">
+                <label for="4">Пароль</label>
+                <input type="password" id="4" placeholder="Минимум 6 символов" name="password">
+                <br>
+            </div>
+
+            <div class="aprovepassword">
+                <label for="4">Подтвердите пароль</label>
+                <input type="password" id="4" placeholder="Повторите пароль">
+            </div>
+            <div class="date">
+                <br>
+                <label for="4">Укажите дату рождения</label>
+                <input type="date" name="birth_date">
+                <br>
+            </div>
+            
+            <div class="gender">
+                <label for="4">Пол</label>
+                <br>
+                <input type="radio" id="5" name="gender" value="male">
+                <label for="5">Мужской</label>
+                <input type="radio" id="6" name="gender" value="female">
+                <label for="6">Женский</label>
+                <input type="radio" id="7" name="gender" value="other">
+                <label for="7">Другой</label>
+                <br>
+            </div>
+            
+            <div class="country">
+                <br>
+                <label for="8">Страна</label>
+                <br>
+                <select name="country" id="8">
+                    <option value="">Выберите</option>
+                    <option value="Russia">Россия</option>
+                    <option value="Ukraine">Украина</option>
+                    <option value="Belarus">Беларусь</option>
+                </select>
+            </div>
+
+            <div class="agree">
+                <br>
+                <input type="checkbox" id="9">
+                <label for="9">Я согласен с <a href="">условиями обработки персональных данных</a></label>
+            </div>
+
+            <div class="registration">
+                <br>
+                <button class="button" type="submit">Зарегистрироваться</button>
+                <br>
+            </div>
+
+            <div class="question">
+                <p>Уже есть аккаунт?<a href=""><a href="{{url_for('login')}}">Войти</a></p>
+            </div>
+        </div>
+
+        <!-- <input type="text" placeholder="плэйс">
+        <br>
+        <input type="password">
+        <br>
+        <input type="email">
+        <br>
+        <input type="checkbox" id="123">
+        <br>
+        <input type="radio">
+
+        <br>
+        <textarea name="" id=""></textarea>
+
+        <br>
+        <button>
+            кнопка
+        </button>
+
+        <br>
+        <select name="" id=""> <option value="">Ульяновск</option><option value="">Челябинск</option><option value="">Хабаровск</option></select>
+
+        <br>
+        <label for="123">текст</label> -->
+    </form>
+
+    
+</body>
+</html>

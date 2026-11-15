@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        html, body{
+            display: flex;
+            justify-content: center;
+        }
+        .main{
+            flex-direction: column;
+        }
+        form{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .изображение{
+            /* border-radius: 5%;
+            background-color: white;
+            border-color: black;
+            border-width: 70%;
+            width: 100px;
+            height: 100px; */
+
+            border-radius: 5%;
+            border-color: black;
+            border-width: 60%;
+            background-color: white;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 5%;
+        }
+        .текст{
+            width: 300px;
+            height: 300px;
+            margin-bottom: 5%;
+        }
+        .опубликовать{
+            width: 300px;
+            margin-top: 5%;
+            margin-bottom: 5%;
+        }
+        .заголовок{
+            width: 300px;
+            margin-top: 5%;
+            margin-bottom: 5%;
+        }
+
+
+    </style>
+    <!-- <div class="main">
+        <div class="назад">
+                <a href="{{url_for('profile')}}"><p>←Назад</p></a>
+            </div>
+        <h1>Создание поста</h1>
+        <div class="изображение" aria-placeholder="Загрузить изображение">
+        </div>
+        <textarea name="" id="" placeholder="Содержание поста" class="текст"></textarea>
+        <div><button class="опубликовать">Опубликовать</button></div>
+    </div> -->
+
+    <div class="назад">
+        <a href="{{url_for('profile')}}"><p>←Назад</p></a>
+    </div>
+    <div class="main">
+        <form method="POST", enctype="multipart/form-data">
+            <h1>Создание поста</h1>
+            <input type="text" class="заголовок" name="заголовок" >
+            <textarea name="контент" id="" class="текст" required></textarea>
+            <input type="file" class="изображение" name="картинка">
+            <select name="genres" id="">
+                <option value="">Выберите</option>
+                <option value="Природа">Природа</option>
+                <option value="Времяприпровождение">Времяприпровождение</option>
+                <option value="Путешествия и места">Путешествия и места</option>
+            </select>
+            <button type="submit" class="опубликовать">Опубликовать</button>
+        </form>
+    </div>
+</body>
+</html>

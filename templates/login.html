@@ -8,11 +8,50 @@
 <body>
     <style>
         * {margin: 0; padding: 0;}
+        :root{
+            --bg:#ffffff;
+            --text:rgb(0, 0, 0);
+            --bg_post:rgb(171, 169, 169);
+            --bgg:blue;
+            --bg_login:blue;
+            --bg_login_text:white;
+            /* --bg_login */
+        }
+        .dark{
+            --bg:#1e1e1e;
+            --text:rgb(255, 255, 255);
+            --bg_post:#373737;
+            --bgg:#00ffff;
+            --bg_login:aqua;
+            --bg_login_text:black;
+        }
+
         body{
             height: 100vh;
             display: flex;
             justify-content: center; /* Центрирует желтый квадрат по горизонтали */
-            align-items: center;       
+            align-items: center;  
+            background-color: var(--bg);   
+            color: var(--text);
+            transition: background-color 0.5s, color 0.5s;        
+        }
+        .назад{
+            display: flex;
+            justify-content: space-between;
+        }
+        .тема {
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .тема img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
         .Фамилия{
             display:flex;
@@ -72,16 +111,20 @@
             justify-content: center;
         }
         .button{
-            background-color: blue;
-            color: white;
+            background-color: var(--bgg);
+            color: var(--bg_login_text);
         }
     </style>
     <form method="POST">
         <div class="основа">
             <div class="назад">
-                <a href="{{url_for('all_posts')}}"><p>←Назад</p></a>
+                <a href="{{url_for('all_posts')}}" style="color: var(--bgg);"><p>←Назад</p></a>
+                <div class="сменатемы">
+                    <button class="тема" id = "тема" style="width: 22px; height: 22px;"><img src="/static/sun.png" alt="" style="width: 100%; height: 100%;"></button>
+                    <!-- <button class="тёмная_тема" id="тёмная_тема" style="width: 22px; height: 22px;">🌙</button> -->
+                </div>
             </div>
-            <h1 class="Регистрация">Вход</h1>
+            <h1 class="Регистрация" style="color: var(--bg_login);">Вход</h1>
             <br>
             <!-- <div class="Имяифамилия">
                 <div class="Имя">
@@ -156,7 +199,7 @@
             </div>
 
             <div class="question">
-                <p>Ещё нет аккаунта?<a href="{{url_for('registration')}}">Зарегистрироваться</a></p>
+                <p>Ещё нет аккаунта?<a href="{{url_for('registration')}}" style="color: var(--bgg);">Зарегистрироваться</a></p>
             </div>
         </div>
 
@@ -184,5 +227,9 @@
         <br>
         <label for="123">текст</label> -->
     </form>
+
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+    
+
 </body>
 </html>

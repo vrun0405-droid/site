@@ -7,10 +7,56 @@
 </head>
 <body>
     <style>
+        :root{
+            --bg:#ffffff;
+            --text:rgb(0, 0, 0);
+            --bg_post:rgb(171, 169, 169);
+            --bgg:blue;
+            /* --bg_login */ 
+            /* --bg_btn */
+            
+        }
+        .dark{
+            --bg:#1e1e1e;
+            --text:rgb(255, 255, 255);
+            --bg_post:#373737;
+            --bgg:aqua;
+            /* --bg_login:aqua; */ 
+            --bg_btn:#373737;
+        }
+
         html, body{
             display: flex;
             align-items: center;
             justify-content: center;
+            background-color: var(--bg);   
+            color: var(--text);
+            transition: background-color 0.5s, color 0.5s;  
+        }
+        body button{
+            background-color: var(--bg_btn);
+        }
+        .тема button{
+            background-color: white;
+        }
+        /* :not(.тема .Посты, .Друзья .Сохранённые .Создать_пост) */
+        .назад{
+            display: flex;
+            justify-content: space-between;
+        }
+        .тема {
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .тема img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
         .ава{
             border-radius: 100%;
@@ -53,7 +99,6 @@
             display: flex;
             flex-direction: column;
             width: 400px;
-            height: 700px;
             
             justify-content: center;
             
@@ -110,8 +155,12 @@
     </style>
     <div class="профиль">
         <div class="назад">
-                <a href="{{url_for('all_posts')}}"><p>←Назад</p></a>
+            <a href="{{url_for('all_posts')}}" style="color: var(--bgg);"><p>←Назад</p></a>
+            <div class="сменатемы">
+                <button class="тема" id = "тема" style="width: 22px; height: 22px;"><img src="/static/sun.png" alt="" style="width: 100%; height: 100%;"></button>
+                <!-- <button class="тёмная_тема" id="тёмная_тема" style="width: 22px; height: 22px;">🌙</button> -->
             </div>
+        </div>
         <form action="/profile/update_avatar/" enctype="multipart/form-data" method="POST">
             <input type="file" class="смена_аватара" name="смена_аватара" onchange="this.form.submit()">
             {%if user[8]%}
@@ -136,11 +185,11 @@
             <button class="Сохранённые" id="Сохранённые">Сохранённые</button>
         </div>
         <div class="Создатьпост">
-            <a href="{{url_for('add_post')}}"><button>Создать пост</button></a>
+            <a href="{{url_for('add_post')}}"><button class="Создать_пост">Создать пост</button></a>
         </div>
         {%for i in posts%}
         <div class="посты">
-            <div class="пост">
+            <div class="пост" style="background-color: var(--bg_post);">
                 <div class="дата публикации">{{i[1]}}</div>
                 <div class="заголовок">{{i[2]}}</div>
                 <div class="контент">{{i[3]}}</div>
@@ -162,5 +211,7 @@
     <script src="\static\profile.js"></script>
 
     <a href="{{url_for('profile')}}"></a>
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+
 </body>
 </html>

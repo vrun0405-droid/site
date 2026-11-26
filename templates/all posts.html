@@ -1,9 +1,3 @@
-<!-- главная
-регистрация
-вход
-профиль
-создать пост -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,27 +8,52 @@
 <body>
     <style>
         *{margin: 0; padding: 0}
+
+        :root{
+            --bg:#ffffff;
+            --text:rgb(0, 0, 0);
+            --bg_post:rgb(171, 169, 169);
+            --author_name:blue;
+        }
+        .dark{
+            --bg:#1e1e1e;
+            --text:rgb(255, 255, 255);
+            --bg_post:#373737;
+            --author_name:aqua;
+        }
+        body{
+            background-color: var(--bg);
+            color: var(--text);
+            transition: background-color 0.5s, color 0.5s;
+        }
+        .main-link {
+            color: var(--text);  
+            text-decoration: none;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.5s ease;
+        }
+
         .верхушка{
             display: flex;
             justify-content: space-around;
         }
-        /* .ава{
-            border-radius: 100%;
-            border-color: black;
+        .верхушка button{
+            height: 22px;
         }
-        .манки{
-            width: 38px;
-            height: 38px;
-        } */
-        /* .входрегистрация{
-            background-color: blue;
-            color: white;
-        } */
-         .main-link {
-            color: black;            /* Цвет текста (можете изменить на любой) */
-            text-decoration: none;   /* Убираем подчеркивание */
-            font-size: 20px;         /* Размер шрифта */
-            cursor: pointer;         /* Курсор меняется на указатель при наведении */
+        .тема {
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .тема img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
 
         .основа{
@@ -48,10 +67,7 @@
             display: flex;
             flex-direction: column;
             width: 400px;
-            /* height: 700px; */
-            
             justify-content: center;
-            
         }
         .пост{
             margin-top: 5px;
@@ -63,6 +79,9 @@
             border-radius: 1%;
             background-color: rgb(171, 169, 169);
             align-items: flex-start;
+            background-color: var(--bg_post); 
+            color: var(--text_post);
+            transition: background-color 0.5s, color 0.5s; 
         }
         .изображение{
             /* width: 300px;
@@ -77,9 +96,14 @@
         .все_посты_контейнер,.посты_подписки{
             display: flex;
             justify-content: center;
-            /* position:absolute;
-            top:0;
-            left: 0; */
+            position:absolute;
+            top: 70px;
+            /* top:50; */
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .посты_подписки{
+            opacity: 0;
         }
         .чьи_посты {
             display: flex;
@@ -134,26 +158,36 @@
         <a href="{{ url_for('all_posts') }}" class="main-link">Главная</a>
         {%endif%}
         <form action="/search" method="GET">
-            <input type="text" placeholder="Поиск..." name="search">
+            <input type="text" placeholder="Поиск..." name="search" style="height: 22px;">
             <button type="submit">Найти</button>
         </form>
         <!-- <div class="ава">
             <img src="prikolnaya-avatarka-dlya-patsanov.jpg" alt="" class="манки">
         </div> -->
-        <div class="входрегистрация">
-            {%if username1%}
-            <a href="{{url_for('profile')}}"><button class="к1">Профиль</button></a>
-            <a href="{{url_for('logout')}}"><button class="выход">Выйти</button></a>
-            {%else%}
-            <a href='{{url_for("login")}}'><button class="к1" id="входрегистрация">Вход</button></a>
-            <a href="{{url_for('registration')}}"><button class="к1" id="входрегистрация">Регистрация</button></a>
-            {%endif%}
+        <div style="display: flex; justify-content: space-around;">
+            <div class="входрегистрация">
+                {%if username1%}
+                <a href="{{url_for('profile')}}"><button class="к1">Профиль</button></a>
+                <a href="{{url_for('logout')}}"><button class="выход">Выйти</button></a>
+                {%else%}
+                <a href='{{url_for("login")}}'><button class="к1" id="входрегистрация">Вход</button></a>
+                <a href="{{url_for('registration')}}"><button class="к1" id="входрегистрация">Регистрация</button></a>
+                {%endif%}
+            </div>
+            <div class="сменатемы">
+                <button class="тема" id = "тема" style="width: 22px; height: 22px;"><img src="/static/sun.png" alt="" style="width: 100%; height: 100%;"></button>
+                <!-- <button class="тёмная_тема" id="тёмная_тема" style="width: 22px; height: 22px;">🌙</button> -->
+            </div>
         </div>
     </div>
 
     <div class="чьи_посты">
+        {%if username1%}
         <button class="все_посты" id="все_посты">Все посты</button>
         <button class="только_подписки" id="только_подписки">Посты подписок</button>
+        {%else%}
+        <button class="все_посты" id="все_посты">Все посты</button>
+        {%endif%}
     </div>
 
     </div>
@@ -162,16 +196,20 @@
             {%for i in posts%}
             <div class="посты">
                 <div class="пост">
-                    <div class="дата публикации">{{i[1]}}</div>
+                    <div class="дата_публикации">{{i[1]}}</div>
                     <div class="заголовок">{{i[2]}}</div>
                     <div class="контент">{{i[3]}}</div>
                     <div class="автор">
-                        <a href="/search_users/{{i[4]}}">{{i[4]}}</a>
+                        {%if username1 == i[4]%}
+                        <a href="/profile/" style="color: var(--author_name);">{{i[4]}}</a>
+                        {%else%}
+                        <a href="/search_users/{{i[4]}}" style="color: var(--author_name);">{{i[4]}}</a>
+                        {%endif%}
                     </div>
                     <img src="/static/pictures/{{i[5]}}" alt="" class="изображение">
                     {% if i[6] %}
                     <div class="genre">
-                        <a href="/genres/{{i[6]}}">{{i[6]}}</a>
+                        <a href="/genres/{{i[6]}}" style="color: var(--author_name);">{{i[6]}}</a>
                     </div>
                     {% endif %}
                     {%if username1 == i[4]%}
@@ -195,7 +233,7 @@
                     <div class="заголовок">{{i[2]}}</div>
                     <div class="контент">{{i[3]}}</div>
                     <div class="автор">
-                        <a href="/search_users/{{i[4]}}">{{i[4]}}</a>
+                        <a href="/search_users/{{i[4]}}" style="color: var(--author_name);">{{i[4]}}</a>
                     </div>
                     <img src="/static/pictures/{{i[5]}}" alt="" class="изображение">
                     {% if i[6] %}
@@ -214,7 +252,12 @@
         </div>
     </div>
     
-
-    <script src="static/all_posts.js"></script>
+    <script src="{{ url_for('static', filename='all_posts.js') }}"></script>
 </body>
 </html>
+
+
+
+<!-- 1. доделать кнопки смены темы
+2. доделать цвета на страницах при смене темы
+3. исправлять найденные ошибки  -->

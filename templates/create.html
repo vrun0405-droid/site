@@ -7,12 +7,57 @@
 </head>
 <body>
     <style>
+        :root{
+            --bg:#ffffff;
+            --text:rgb(0, 0, 0);
+            --bg_post:rgb(171, 169, 169);
+            --bgg:blue;
+            /* --bg_login */ 
+            /* --bg_btn */
+            
+        }
+        .dark{
+            --bg:#1e1e1e;
+            --text:rgb(255, 255, 255);
+            --bg_post:#373737;
+            --bgg:aqua;
+            /* --bg_login:aqua; */ 
+            --bg_btn:#373737;
+        }
+
         html, body{
             display: flex;
             justify-content: center;
+            background-color: var(--bg);   
+            color: var(--text);
+            transition: background-color 0.5s, color 0.5s;  
+        }
+        body button:not(.тема){
+            background-color: var(--bg_btn);
         }
         .main{
             flex-direction: column;
+        }
+        .назад{
+            display: flex;
+            justify-content: space-between;
+        }
+        .тема {
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .тема img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .тема button{
+            background-color: white;
         }
         form{
             display: flex;
@@ -69,8 +114,9 @@
     </div> -->
 
     <div class="назад">
-        <a href="{{url_for('profile')}}"><p>←Назад</p></a>
+        <a href="{{url_for('profile')}}" style="color: var(--bgg);"><p>←Назад</p></a>
     </div>
+    <br>
     <div class="main">
         <form method="POST", enctype="multipart/form-data">
             <h1>Создание поста</h1>
@@ -86,5 +132,12 @@
             <button type="submit" class="опубликовать">Опубликовать</button>
         </form>
     </div>
+    <div class="сменатемы">
+        <button class="тема" id = "тема" style="width: 22px; height: 22px;"><img src="/static/sun.png" alt="" style="width: 100%; height: 100%;"></button>
+        <!-- <button class="тёмная_тема" id="тёмная_тема" style="width: 22px; height: 22px;">🌙</button> -->
+    </div>
+
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+
 </body>
 </html>

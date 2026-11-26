@@ -96,10 +96,6 @@ def check_following(follower_id, followed_id):
     cur.execute("select * from subscriptions where follower_id = ? and followed_id = ?", [follower_id, followed_id])
     return cur.fetchone() is not None
 
-# def search_user(username):
-#     cur.execute("select * from posts where name=?", [username])
-#     return cur.fetchone()
-
 def get_my_post_genre(genres):
     cur.execute("select * from posts where genres=?", [genres])
     return cur.fetchall()

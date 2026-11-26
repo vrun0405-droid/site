@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
 </head>
 <body>
     <style>
@@ -14,7 +19,7 @@
             --bgg:blue;
             /* --bg_login */ 
             /* --bg_btn */
-            
+            --theme_button:white;
         }
         .dark{
             --bg:#1e1e1e;
@@ -23,6 +28,7 @@
             --bgg:aqua;
             /* --bg_login:aqua; */ 
             --bg_btn:#373737;
+            --theme_button:black;
         }
 
         html, body{
@@ -155,7 +161,7 @@
         <div class="назад">
             <a href="{{url_for('all_posts')}}" style="color: var(--bgg);"><p>←Назад</p></a>
             <div class="сменатемы">
-                <button class="тема" id = "тема" style="width: 22px; height: 22px;"><img src="/static/sun.png" alt="" style="width: 100%; height: 100%;"></button>
+                <button class="тема" id = "тема" style="width: 22px; height: 22px;"><img src="/static/sun.png" alt="" style="width: 100%; height: 100%; background-color: var(--theme_button)"></button>
                 <!-- <button class="тёмная_тема" id="тёмная_тема" style="width: 22px; height: 22px;">🌙</button> -->
             </div>
         </div>

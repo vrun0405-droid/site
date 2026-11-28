@@ -21,10 +21,11 @@ social.secret_key="secret"
 # """)
 # conn.commit()
 
-# cur.execute("""
+# cur.executescript("""
+# drop table if exists admin;
 # create table if not exists admin(
 # id integer primary key,
-# foreign key (id) references users(id_admin)
+# foreign key (id) references users(id)
 # )
 # """)
 # conn.commit()
@@ -114,16 +115,26 @@ def search_posts_subcribor(username):
             whole_list.append(i)
     return whole_list
 
+def is_current_user_admin():
+    email = session.get("email")
+    if not email:
+        return False
+    user = search_email(email)
+    if not user:
+        return False
+    cur.execute("select 1 from admin where id = ?", [user[0]])
+    return cur.fetchone() is not None
 
 @social.route("/")
 def all_posts():
     username = session.get("username")
     posts = get_posts()  
+    is_admin = is_current_user_admin()
     if username:
         subscribe_posts = search_posts_subcribor(username)
-        return render_template("all posts.html", username1=username, posts=posts, subscribe_posts=subscribe_posts)
+        return render_template("all posts.html", username1=username, posts=posts, subscribe_posts=subscribe_posts, is_admin=is_admin)
     else:
-        return render_template("all posts.html", username1=username, posts=posts)
+        return render_template("all posts.html", username1=username, posts=posts, is_admin=is_admin)
 
 @social.route("/registration/", methods=["GET","POST"])
 def registration():
@@ -211,7 +222,17 @@ def update_bio():
 
 @social.route("/del_post/<int:post_id>")
 def del_post(post_id):
-    delete_post(post_id)
+    # delete_post(post_id)
+    # return redirect("/")
+    if "email" not in session:
+        return redirect("/login/")
+    cur.execute("SELECT author FROM posts WHERE id = ?", [post_id])
+    post = cur.fetchone()
+    if post is None:
+        return redirect("/")
+    username = session.get("username")
+    if post[0] == username or is_current_user_admin():
+        delete_post(post_id)
     return redirect("/")
 
 @social.route("/search_users/<string:username>")

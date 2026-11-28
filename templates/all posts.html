@@ -26,7 +26,7 @@
             --text:rgb(255, 255, 255);
             --bg_post:#373737;
             --author_name:aqua;
-            --theme_button:black;
+            --theme_button:#1e1e1e;
         }
         body{
             background-color: var(--bg);
@@ -183,7 +183,7 @@
                 {%endif%}
             </div>
             <div class="сменатемы">
-                <button class="тема" id = "тема" style="width: 22px; height: 22px;"><img src="/static/sun.png" alt="" style="width: 100%; height: 100%; background-color: var(--theme_button)"></button>
+                <button class="тема" id = "тема" style="width: 22px; height: 22px; background-color: var(--theme_button)"><img src="/static/sun.png" alt="" style="width: 100%; height: 100%"></button>
                 <!-- <button class="тёмная_тема" id="тёмная_тема" style="width: 22px; height: 22px;">🌙</button> -->
             </div>
         </div>
@@ -220,7 +220,7 @@
                         <a href="/genres/{{i[6]}}" style="color: var(--author_name);">{{i[6]}}</a>
                     </div>
                     {% endif %}
-                    {%if username1 == i[4]%}
+                    {%if username1 == i[4] or is_admin%}
                     <div class="удалить_контейнер">
                         <a href="/del_post/{{i[0]}}"><button class="удалить">Удалить</button></a>
                     </div>
@@ -249,7 +249,7 @@
                         <a href="/genres/{{i[6]}}">{{i[6]}}</a>
                     </div>
                     {% endif %}
-                    {%if username1 == i[4]%}
+                    {%if username1 == i[4] or is_admin%}
                     <div class="удалить_контейнер">
                         <a href="/del_post/{{i[0]}}"><button class="удалить">Удалить</button></a>
                     </div>
@@ -266,6 +266,4 @@
 
 
 
-<!-- 1. доделать кнопки смены темы
-2. доделать цвета на страницах при смене темы
-3. исправлять найденные ошибки  -->
+<!-- 1/ гачать создание админ панели -->
